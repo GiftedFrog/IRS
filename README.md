@@ -1,12 +1,6 @@
-⚙️ Yêu cầu Môi trườngPython >= 3.8numpy, scipy, matplotlibCài đặt nhanh:Bashpip install numpy scipy matplotlib
-💻 Chạy Mô phỏng (Local hoặc Google Colab)Khuyên dùng Google Colab (High-RAM / GPU Runtime) để mượn các hệ thống CPU 8 - 12 vCPU giúp lệnh workers=-1 phát huy tối đa tốc độ.Chạy lệnh:Bashpython irs_optimization_final.py
-Thời gian chạy dự kiến:Kiểm thử nhanh (REALIZATIONS = 10 - 20): ~15 - 30 phútChạy chuẩn mịn (REALIZATIONS = 200 - 500): ~1.5 - 3.0 giờ📈 Tóm tắt Kết quả & Phát hiện Chuyên sâuHiệu năng Tối ưu Phần cứng (DE) đè bẹp Tối ưu Phần mềm (AO):Các đường DE Warm-Start (best1bin, best2bin) luôn ở vị trí TOP 2, bám sát đường trần lý tưởng Ideal IRS và vượt trội so với các đường AO Prop 1 từ $20\\% - 30\\%$.Lý do: AO chỉ điều chỉnh góc pha trên một tấm IRS có điện trở tổn hao cao ($R=1.0 \\ \Omega, \beta \to 0.2$). Trong khi đó, DE trực tiếp tối ưu linh kiện và ép $R_n \to 0.05 \\ \Omega$, biến tấm IRS thành vật liệu siêu dẫn có biên độ phản xạ $\beta_n \approx 1$.Sự tương đồng giữa rand1bin và rand2bin:Khi có mầm Warm-Start và bật bộ mài nhẵn L-BFGS-B (polish=True), cả hai chiến lược rand đều hội tụ về cùng một đỉnh chóp cục bộ quanh vùng mầm AO.👥 Tác giả & Đồ ánHọc phần: Điện tử cho Công nghệ Thông tin (IT3420)Sinh viên thực hiện:Ngô Công Nam - MSSV: 202517036Nguyễn Vũ Minh - MSSV: 2025617032"""with open("README.md", "w", encoding="utf-8") as f:f.write(readme_content)print("FILE_GENERATED_SUCCESSFULLY")Your Markdown file is ready
-[file-tag: code-generated-file-0-1784625815948599186]
-
-Dưới đây là nội dung toàn văn của file `README.md` đã được biên soạn và chuẩn hóa đầy đủ theo toàn bộ yêu cầu mở rộng mới (bao gồm bài báo gốc, mô hình trở kháng phần cứng RLC, các biến thể DE, Warm-Start, dải giá trị linh kiện, và bảng đối chứng 9 đường):
-
-```markdown
 # Intelligent Reflecting Surface (IRS): Practical Phase Shift & Hardware Component Optimization
+
+
 
 Báo cáo mô phỏng và tối ưu hóa hệ thống viễn thông MISO hỗ trợ bởi Bề mặt Phản xạ Thông minh (Intelligent Reflecting Surface - IRS). Dự án tái tạo kết quả từ bài báo nghiên cứu gốc của S. Abeywickrama et al., đồng thời mở rộng mô hình tối ưu hóa trực tiếp các tham số linh kiện phần cứng vật lý ($L_1, L_2, C, R$) bằng thuật toán Tiến hóa Vi phân (Differential Evolution - DE) đa chiến lược kết hợp cơ chế khởi tạo Quasirandom Warm-Start.
 
@@ -35,6 +29,8 @@ Báo cáo mô phỏng và tối ưu hóa hệ thống viễn thông MISO hỗ tr
 ### 2. Mạch Trở kháng Tương đương RLC (Hardware Model)
 Trở kháng tương đương $Z_n$ của phần tử thứ $n$ tuân theo mạch cộng hưởng song song RLC:
 $$Z_n(L_{1,n}, L_{2,n}, C_n, R_n) = \frac{j\omega L_{1,n} \left(j\omega L_{2,n} + \frac{1}{j\omega C_n} + R_n\right)}{j\omega L_{1,n} + \left(j\omega L_{2,n} + \frac{1}{j\omega C_n} + R_n\right)}$$
+
+
 
 Hệ số phản xạ phức $v_n = \beta_n e^{j\theta_n}$ xác định qua nguyên lý phối hợp trở kháng với không gian tự do ($Z_0 \approx 377 \ \Omega$):
 $$v_n = \frac{Z_n - Z_0}{Z_n + Z_0}$$
